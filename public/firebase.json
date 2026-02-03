@@ -1,0 +1,27 @@
+{
+  "project": "jenney-801d5",
+  "emulators": {
+    "firestore": {
+      "host": "localhost",
+      "port": 9090
+    },
+    "hosting": {
+      "port": 5005
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4002
+    }
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      { "source": "**", "destination": "/index.html" }
+    ]
+  }
+}

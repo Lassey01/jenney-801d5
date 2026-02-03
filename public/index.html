@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBAATANPA KENTE HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style> 
+*{box-sizing:border-box;font-family:Poppins}
+body{margin:0;background:#313217;color:white}
+
+.hero{background:url('https://images.unsplash.com/photo-1612198188060-c7c2a3b0f9c5') center/cover;padding:100px 20px;text-align:center}
+.hero h1{font-size:3rem;margin-bottom:10px}
+.hero button{background:#cfa300;color:black;border:none;padding:14px 30px;border-radius:30px;font-size:16px}
+
+.section{max-width:1100px;margin:auto;padding:50px 20px}
+.section h2{text-align:center;margin-bottom:30px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.card{background:white;color:black;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.card img{width:100%;height:220px;object-fit:cover}
+.card div{padding:15px}
+.card a{display:block;background:black;color:white;text-align:center;padding:10px;border-radius:10px;text-decoration:none}
+.card a:hover{background:#cfa300;color:black}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.about img{width:100%;border-radius:20px}
+
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.value{background:#1c1c1c;padding:20px;border-radius:15px;text-align:center}
+
+footer{background:black;padding:40px;text-align:center;color:#aaa}
+
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>OBAATANPA KENTE HUB</h1>
+  <p>Authentic Ghanaian Kente for Every Style</p>
+  <button onclick="location.href='#shop'">Shop Now</button>
+</div>
+
+<div id="shop" class="section">
+  <h2>Product Categories</h2>
+  <div class="grid">
+    <div class="card"><img src="https://thevoiceofafrica.com/wp-content/uploads/2025/11/Kente-1.jpeg"><div><h3>Male Kente</h3><a href="male.html">View Collection</a></div></div>
+    <div class="card"><img src="https://www.mgkente.com/cdn/shop/files/29c39b3fa68a461396b980c9cb02b427_356260468_986670762475965_3383731480822723718_n.jpg?v=1690820300"><div><h3>Female Kente</h3><a href="female.html">View Collection</a></div></div>
+    <div class="card"><img src="https://i.pinimg.com/474x/10/90/0c/10900c9113973afa36f752dd7344153b.jpg"><div><h3>Unisex Kente</h3><a href="unisex.html">View Collection</a></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2></h2>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1520975922284-9f33a3c5f4e3">
+    <div>
+      <p>Obaatanpa Kente Hub is dedicated to preserving and promoting authentic Ghanaian Kente cloth. Our fabrics are sourced directly from skilled local weavers across the Ashanti and Volta regions.</p>
+      <p>Each cloth represents heritage, prestige, and craftsmanship passed down through generations.</p>
+      <p>We supply ceremonial, cultural, fashion, and corporate Kente garments.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Why Choose Us</h2>
+  <div class="values">
+    <div class="value">✔ Authentic Handwoven Kente</div>
+    <div class="value">✔ Trusted Local Artisans</div>
+    <div class="value">✔ Affordable Royal Quality</div>
+    <div class="value">✔ Nationwide Delivery</div>
+  </div>
+</div>
+
+<footer>
+  <p>Contact: +233 26 092 0305 | WhatsApp Orders Available</p>
+  <p>© 2026 Kente Royal Market</p>
+</footer>
+
+</body>
+</html>

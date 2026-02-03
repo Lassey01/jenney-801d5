@@ -1,0 +1,55 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  userType: String!
+  photoUrl: String
+  address: String
+}
+
+type SellerProfile @table {
+  user: User!
+  storeName: String!
+  contactEmail: String!
+  createdAt: Timestamp!
+  storeDescription: String
+  phoneNumber: String
+  websiteUrl: String
+}
+
+type Product @table {
+  sellerProfile: SellerProfile!
+  name: String!
+  description: String!
+  price: Float!
+  imageUrl: String!
+  stockQuantity: Int!
+  createdAt: Timestamp!
+  materials: String
+  dimensions: String
+  patternType: String
+}
+
+type Order @table {
+  customer: User!
+  orderDate: Timestamp!
+  totalAmount: Float!
+  status: String!
+  shippingAddress: String
+  paymentMethod: String
+}
+
+type OrderItem @table {
+  order: Order!
+  product: Product!
+  quantity: Int!
+  unitPrice: Float!
+}
+
+type Review @table {
+  customer: User!
+  product: Product!
+  rating: Int!
+  createdAt: Timestamp!
+  comment: String
+}

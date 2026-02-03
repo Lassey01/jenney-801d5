@@ -1,0 +1,19 @@
+[debug] [2026-02-03T14:59:54.414Z] ----------------------------------------------------------------------
+[debug] [2026-02-03T14:59:54.417Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\User\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js emulators:start --only hosting
+[debug] [2026-02-03T14:59:54.417Z] CLI Version:   15.5.1
+[debug] [2026-02-03T14:59:54.417Z] Platform:      win32
+[debug] [2026-02-03T14:59:54.417Z] Node Version:  v24.13.0
+[debug] [2026-02-03T14:59:54.417Z] Time:          Tue Feb 03 2026 14:59:54 GMT+0000 (Greenwich Mean Time)
+[debug] [2026-02-03T14:59:54.418Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-02-03T14:59:56.000Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-03T14:59:56.000Z] > authorizing via signed-in user (adjeikwame171@gmail.com)
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[debug] [2026-02-03T14:59:56.008Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-02-03T14:59:56.008Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-02-03T14:59:56.008Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5005}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-02-03T14:59:56.013Z] Found emulator hub locator: {"version":"15.5.1","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":23264}
+[debug] [2026-02-03T14:59:56.013Z] Write emulator hub locator at C:\Users\User\AppData\Local\Temp\hub-jenney-801d5.json
+[debug] [2026-02-03T14:59:56.022Z] Checked if tokens are valid: true, expires at: 1770133865831
+[debug] [2026-02-03T14:59:56.022Z] Checked if tokens are valid: true, expires at: 1770133865831
+[debug] [2026-02-03T14:59:56.023Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/jenney-801d5/sites 

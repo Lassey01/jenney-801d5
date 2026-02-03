@@ -1,0 +1,119 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unisex Kente</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Poppins}
+body{margin:0;background:linear-gradient(135deg,#000,#7a0000,#cfa300);color:white;padding-bottom:150px}
+header{text-align:center;padding:20px}
+a{color:#ffd700;text-decoration:none}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;padding:15px}
+.card{background:white;color:black;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card div{padding:10px}
+.card button{width:100%;background:black;color:white;border:none;padding:8px;border-radius:10px;margin-top:6px}
+
+.cart{position:fixed;bottom:10px;right:10px;background:white;color:black;width:320px;padding:15px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Unisex Kente</h1>
+  <a href="index.html">← Back Home</a>
+</header>
+
+<div id="list" class="grid"></div>
+
+<div class="cart">
+  <h3>🛒 Cart</h3>
+  <div id="cartItems"></div>
+  <p>Total: GHS <span id="total">0</span></p>
+  <button onclick="checkout()">Order via WhatsApp</button>
+</div>
+
+<script>
+/*********** FIREBASE CONFIG ***********/
+const firebaseConfig = {
+  apiKey: "AIzaSyCfZ2qTQ5H0F1cQuiXv68CmHrb4FG1YPEQ",
+  authDomain: "jenney-801d5.firebaseapp.com",
+  projectId: "jenney-801d5",
+  storageBucket: "jenney-801d5.firebasestorage.app",
+  messagingSenderId: "194419646543",
+  appId: "1:194419646543:web:a556805a2b4ac3ba550a3a",
+  measurementId: "G-KKW5ZH9PMZ"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// Connect to local Firestore emulator when running locally
+if (window.location.hostname === "localhost") {
+  console.log("Connecting to Firestore emulator...");
+  db.useEmulator("localhost", 9090);
+}
+
+/*********** SETTINGS ***********/
+const CATEGORY = "unisex"; // CHANGE FOR female/unisex
+const SALESMAN_PHONE = "233XXXXXXXXX";
+let cart = [];
+
+/*********** LOAD PRODUCTS ***********/
+function load(){
+  db.collection("products").where("category","==",CATEGORY)
+  .orderBy("created","desc")
+  .onSnapshot(snap=>{
+    list.innerHTML="";
+    snap.forEach(doc=>{
+      const p = doc.data();
+      list.innerHTML += `
+      <div class="card">
+        <img src="${p.img}">
+        <div>
+          <b>${p.name}</b><br>
+          GHS ${p.price}<br>
+          Qty <input type="number" min="1" value="1" id="q${doc.id}" style="width:60px">
+          <button onclick="addToCart('${doc.id}','${p.name}',${p.price})">Add to Cart</button>
+        </div>
+      </div>`;
+    });
+  });
+}
+
+function addToCart(id,name,price){
+  const qty = Number(document.getElementById('q'+id).value);
+  cart.push({name,price,qty});
+  renderCart();
+}
+
+function renderCart(){
+  cartItems.innerHTML=""; let total=0;
+  cart.forEach(c=>{
+    total += c.price * c.qty;
+    cartItems.innerHTML += `<div>${c.name} x${c.qty}</div>`;
+  });
+  totalSpan.innerText = total;
+}
+
+function checkout(){
+  if(cart.length===0) return alert("Cart is empty");
+  let msg = "Hello, I want to order:%0A%0A";
+  let total = 0;
+  cart.forEach((c,i)=>{
+    msg += `${i+1}. ${c.name} x${c.qty} - GHS ${c.price*c.qty}%0A`;
+    total += c.price * c.qty;
+  });
+  msg += `%0ATotal: GHS ${total}`;
+  window.open(`https://wa.me/${SALESMAN_PHONE}?text=${msg}`);
+}
+
+load();
+</script>
+
+</body>
+</html>

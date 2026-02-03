@@ -1,0 +1,41 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    displayName: "New User",
+    email: "newuser@example.com",
+    userType: "customer",
+    createdAt_expr: "request.time",
+    id_expr: "uuidV4()"
+  })
+}
+
+query ListProducts @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  products {
+    id
+    name
+    description
+    price
+    imageUrl
+  }
+}
+
+mutation AddReview($productId: UUID!, $rating: Int!, $comment: String) @auth(level: USER) {
+  review_insert(data: {
+    productId: $productId,
+    rating: $rating,
+    comment: $comment,
+    customerId_expr: "auth.uid",
+    createdAt_expr: "request.time",
+    id_expr: "uuidV4()"
+  })
+}
+
+query GetSellerProfile @auth(level: USER) {
+  sellerProfiles(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    storeName
+    storeDescription
+    contactEmail
+    phoneNumber
+    websiteUrl
+  }
+}
